@@ -1,42 +1,15 @@
 
--- WEEK 3
+-- WEEK 5
 -- question 1
-SELECT 
-    paymentDate,
-    SUM(amount) AS total_amount
-FROM
-    payments
-GROUP BY
-    paymentDate
-ORDER BY
-    paymentDate DESC
-LIMIT
-    5;
+CREATE INDEX IdxPhone ON customers(phone);
+DROP INDEX IdxPhone ON customers;
 -- question 2
-SELECT 
-    customerName,
-    country,
-    AVG(creditLimit) AS average_credit_limit
-FROM
-    customers
-GROUP BY
-    customerName,
-    country;
+CREATE USER "bob"@"localhost"
+IDENTIFIED BY "S$cu3r3!";
 -- question 3
-SELECT 
-    productCode,
-    quantityOrdered,
-    SUM(priceEach*quantityOrdered) AS total_price
-FROM
-    orderdetails
-GROUP BY
-    productCode,
-    quantityOrdered;
+GRANT INSERT ON salesDB.*
+TO "bob"@"localhost";
 -- question 4
-SELECT 
-    checkNumber,
-    MAX(amount) AS highest_amount
-FROM
-    payments
-GROUP BY
-    checkNumber;
+ALTER USER "bob"@"localhost"
+IDENTIFIED BY "P$55!23";
+
