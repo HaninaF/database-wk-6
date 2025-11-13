@@ -1,15 +1,31 @@
 
--- WEEK 5
+-- WEEK 6
 -- question 1
-CREATE INDEX IdxPhone ON customers(phone);
-DROP INDEX IdxPhone ON customers;
+SELECT 
+    firstName,
+    lastName,
+    email,
+    officeCode
+FROM
+   employees
+INNER JOIN offices USING (officeCode);
 -- question 2
-CREATE USER "bob"@"localhost"
-IDENTIFIED BY "S$cu3r3!";
+SELECT 
+    productName,
+    productVendor
+    productLine
+FROM
+   products
+LEFT JOIN productlines USING (productLine);
 -- question 3
-GRANT INSERT ON salesDB.*
-TO "bob"@"localhost";
--- question 4
-ALTER USER "bob"@"localhost"
-IDENTIFIED BY "P$55!23";
+SELECT 
+    orderDate,
+    shippedDate,
+    status
+    customerNumber
+FROM
+   customers
+RIGHT JOIN orders USING (customerNumber)
+LIMIT 10;
+
 
